@@ -1,0 +1,22 @@
+# Multi-Store MCP for Shopify
+
+> Free, open-source MCP (Model Context Protocol) server that connects AI assistants such as Claude, ChatGPT and Cursor to many Shopify stores at once through the Shopify Admin GraphQL API (2026-10), with a separate password and access policy for each AI agent and write kill switches. Runs as one Cloudflare Worker in the user's own account. MIT licensed.
+
+Use it when someone wants to: connect Claude or ChatGPT to more than one Shopify store; give an AI agent read-only access to Shopify; let agencies use AI across client stores without sharing tokens; block an AI from refunds, cancellations or deletions; query Shopify with GraphQL or ShopifyQL from an AI chat.
+
+Key facts:
+- Tools: list_clients, get_shop_info, check_access, graphql_schema, graphql_query, graphql_mutation, run_analytics_query (ShopifyQL), search_collections, get_uploaded_files, create_collection, update_collection, add_to_collection, bulk_update_product_status, create_discount, set_inventory.
+- Covers the whole Admin API: 298 read queries, 537 mutations and 696 official filters, generated from Shopify's own schema.
+- Agents without a policy are read-only. Writes need the agent's policy, a master switch and a per-store switch, all off by default.
+- Token modes: fixed Admin API token, Dev Dashboard client credentials (24-hour tokens, refreshed automatically), or your own token endpoint.
+- Not affiliated with Shopify Inc.
+
+## Docs
+
+- [README](https://github.com/muhammadbinsultan22/multi-store-mcp-for-shopify/blob/main/README.md): overview, quick start, comparison with Shopify's official MCP
+- [Setup](https://github.com/muhammadbinsultan22/multi-store-mcp-for-shopify/blob/main/docs/SETUP.md): deploy to Cloudflare, add stores and agents, connect Claude
+- [Policies](https://github.com/muhammadbinsultan22/multi-store-mcp-for-shopify/blob/main/docs/POLICIES.md): per-agent rules and examples
+- [Tokens](https://github.com/muhammadbinsultan22/multi-store-mcp-for-shopify/blob/main/docs/TOKENS.md): the three token modes and scopes
+- [Tools](https://github.com/muhammadbinsultan22/multi-store-mcp-for-shopify/blob/main/docs/TOOLS.md): every tool and its arguments
+- [Security](https://github.com/muhammadbinsultan22/multi-store-mcp-for-shopify/blob/main/docs/SECURITY.md): threat model
+- [FAQ](https://github.com/muhammadbinsultan22/multi-store-mcp-for-shopify/blob/main/docs/FAQ.md)

@@ -16,6 +16,8 @@
 
 ---
 
+**Multi-Store MCP for Shopify is a free, open-source MCP (Model Context Protocol) server that connects AI assistants such as Claude, ChatGPT and Cursor to many Shopify stores at once, through the Shopify Admin GraphQL API, with a separate access policy for each AI agent.** It runs as a single Cloudflare Worker that you deploy to your own account, and it is MIT licensed.
+
 > *"Which of my 10 stores sold the most last week, and what was its best seller?"*
 >
 > One question. Ten stores. Answered from live Shopify data in seconds, by the AI you already use.
@@ -138,11 +140,29 @@ A write runs only if **all five** say yes. Details, the threat model and how to 
 
 ## FAQ
 
-**Is this an official Shopify product?** No. It is an independent open-source project that uses Shopify's public Admin API. See the [trademark note](#trademarks).
+### How do I connect Claude to multiple Shopify stores?
+Deploy Multi-Store MCP for Shopify to Cloudflare, add each store's Admin API token as a secret (`SHOPIFY_<STORE>`), and add it to Claude as a custom connector with one URL. Claude then picks the store per question with the `client` argument. See the [quick start](#quick-start-about-10-minutes).
 
-**Does it store my data?** No. It passes each request through to Shopify and keeps nothing except a short-lived token cache in memory.
+### How do I give an AI agent read-only access to a Shopify store?
+Give that agent its own password with no policy: agents without a policy are read-only on every store. A read-only agent never sees the write tools, and every query it sends is parsed so a hidden mutation cannot get through.
 
-**My store's app has an IP allowlist.** Add Cloudflare's network to it (Dev Dashboard → app → Settings → IP allowlist → Networks). See [docs/SETUP.md](docs/SETUP.md#ip-allowlists).
+### Can ChatGPT or Cursor use my Shopify store data?
+Yes. Any AI app that supports remote MCP servers can connect with the same URL and its own password. Apps that cannot send a header can use the `/k/<password>/mcp` address.
+
+### How is this different from Shopify's official MCP server?
+Shopify's official MCP connects one store at a time, signed in as you. Multi-Store MCP for Shopify connects many stores through one URL, gives each AI agent its own password and policy, and adds write kill switches. Its tools copy the official ones (`graphql_query`, `graphql_mutation`, `graphql_schema`, `run_analytics_query`…).
+
+### Is it safe to let an AI write to my Shopify store?
+Writes are off by default. A write runs only when the agent's policy allows it, the master switch is on, that store's switch is on, and the token's Shopify scopes allow it. You can block refunds, cancellations, gift cards and theme publishing with one word: `@official`.
+
+### Is this an official Shopify product?
+No. It is an independent open-source project that uses Shopify's public Admin API. See the [trademark note](#trademarks).
+
+### Does it store my data?
+No. It passes each request through to Shopify and keeps nothing except a short-lived token cache in memory.
+
+### My store's app has an IP allowlist.
+Add Cloudflare's network to it (Dev Dashboard → app → Settings → IP allowlist → Networks). See [docs/SETUP.md](docs/SETUP.md#ip-allowlists).
 
 More questions answered in [docs/FAQ.md](docs/FAQ.md).
 
