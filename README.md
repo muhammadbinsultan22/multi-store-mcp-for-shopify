@@ -77,7 +77,7 @@ You need a free [Cloudflare account](https://dash.cloudflare.com/sign-up), [Node
 git clone https://github.com/muhammadbinsultan22/multi-store-mcp-for-shopify
 cd multi-store-mcp-for-shopify
 npm install
-npm test                       # 151 tests + schema checks, no keys, no network needed
+npm test                       # 151 tests + stdio check + schema checks, no keys, no network needed
 npx wrangler login
 npx wrangler deploy
 ```
@@ -97,6 +97,36 @@ npx wrangler secret put AGENT_CLAUDE         # value:  a long random password
 Then connect your AI: **URL** `https://multi-store-mcp-for-shopify.<you>.workers.dev/mcp`, **header** `Authorization: Bearer <that password>`. Ask it to run `list_clients`. Done.
 
 **Agents are read-only until you say otherwise.** Full walkthrough, step by step: [docs/SETUP.md](docs/SETUP.md).
+
+## Run it locally instead (stdio or Docker)
+
+Prefer to keep everything on your own computer? The same server runs locally over stdio for MCP clients that start a command, such as Claude Desktop or Cursor. Clone the repo, run `npm install`, then add this to your client's MCP config:
+
+```json
+{
+  "mcpServers": {
+    "multi-store-shopify": {
+      "command": "node",
+      "args": ["/path/to/multi-store-mcp-for-shopify/stdio.mjs"],
+      "env": {
+        "SHOPIFY_STORE_A": "store-a.myshopify.com|shpat_xxxxxxxx",
+        "LOCAL_POLICY": "{\"access\":\"read\"}"
+      }
+    }
+  }
+}
+```
+
+Stores, switches and the policy come from environment variables with the same names as the Worker's settings (`SHOPIFY_<STORE>`, `WRITES_ENABLED`, `WRITES_<STORE>`, and `LOCAL_POLICY` for the one local agent). Without `LOCAL_POLICY`, every tool is listed but nothing can write until `WRITES_ENABLED` and the store's `WRITES_<STORE>` are `on`.
+
+Or run it in Docker, served over HTTP by [mcp-proxy](https://github.com/punkpeye/mcp-proxy) at `http://localhost:8080/mcp`:
+
+```bash
+docker build -t multi-store-mcp-for-shopify .
+docker run --rm -p 8080:8080 -e SHOPIFY_STORE_A="store-a.myshopify.com|shpat_xxx" multi-store-mcp-for-shopify
+```
+
+The local modes have no password: only the program that starts the server (or whoever can reach port 8080) can use it. For shared or remote use, deploy the Worker.
 
 ## Policies in 30 seconds
 
@@ -143,6 +173,8 @@ A write runs only if **all five** say yes. Details, the threat model and how to 
 ## Listed on Glama
 
 Multi-Store MCP for Shopify is listed in the [Glama MCP server directory](https://glama.ai/mcp/servers/muhammadbinsultan22/multi-store-mcp-for-shopify). There you can browse the server's tools and check its quality score, and try MCP servers online with Glama's [MCP Inspector](https://glama.ai/mcp/inspector).
+
+[![Multi-Store MCP for Shopify MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/muhammadbinsultan22/multi-store-mcp-for-shopify/badges/card.svg)](https://glama.ai/mcp/servers/muhammadbinsultan22/multi-store-mcp-for-shopify)
 
 ## FAQ
 

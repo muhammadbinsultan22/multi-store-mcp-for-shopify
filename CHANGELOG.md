@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 (2026-12)
+
+- Run locally over stdio (`node stdio.mjs`) for MCP clients that start a command, configured with environment variables; one local agent with `LOCAL_POLICY`.
+- Dockerfile: the server behind mcp-proxy over HTTP on port 8080, as a non-root user.
+- `glama.json`, Dependabot updates and the Glama card badge.
+- `test-stdio.mjs`: end-to-end check of the stdio mode.
+
 ## 1.0.0 (2026-12) - Multi-Store MCP for Shopify
 
 First public release.

@@ -1,17 +1,32 @@
 {
   "name": "multi-store-mcp-for-shopify",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "One MCP server for every Shopify store you manage: Shopify Admin API tools for Claude, ChatGPT and any MCP client, with per-agent policies and write kill switches. Runs free on Cloudflare Workers.",
   "type": "module",
   "private": true,
   "license": "MIT",
   "scripts": {
     "build": "python build.py",
-    "test": "node test.mjs && node check-fixed.mjs",
-    "deploy": "wrangler deploy"
+    "test": "node test.mjs && node test-stdio.mjs && node check-fixed.mjs",
+    "deploy": "wrangler deploy",
+    "start": "node stdio.mjs"
   },
   "dependencies": {
     "graphql": "17.1.0"
   },
-  "keywords": ["mcp", "model-context-protocol", "shopify", "shopify-admin-api", "cloudflare-workers", "claude", "chatgpt", "ai-agents", "graphql", "ecommerce"]
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "shopify",
+    "shopify-admin-api",
+    "cloudflare-workers",
+    "claude",
+    "chatgpt",
+    "ai-agents",
+    "graphql",
+    "ecommerce"
+  ],
+  "bin": {
+    "multi-store-mcp-for-shopify": "stdio.mjs"
+  }
 }
