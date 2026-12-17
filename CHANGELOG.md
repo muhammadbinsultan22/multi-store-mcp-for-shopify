@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0 (2026-12)
+## 1.0.0 (2026-12) - Multi-Store MCP for Shopify
 
 First public release.
 

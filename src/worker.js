@@ -1,4 +1,4 @@
-// Shopify Multi-Store MCP: one Cloudflare Worker that gives AI agents (Claude, ChatGPT, Cursor, any MCP
+// Multi-Store MCP for Shopify: one Cloudflare Worker that gives AI agents (Claude, ChatGPT, Cursor, any MCP
 // client) the Shopify Admin GraphQL API of every store you manage, with per-agent policies and write switches.
 // Same tools as the read and write side of Shopify's official MCP: graphql_schema, graphql_query,
 // graphql_mutation, run_analytics_query, search_collections, get_shop_info, plus check_access and shortcuts.
@@ -827,7 +827,7 @@ async function handleRpc(env, fixedSlug, agent, msg) {
       return ok({
         protocolVersion: (params && params.protocolVersion) || "2025-06-18",
         capabilities: { tools: {} },
-        serverInfo: { name: "shopify-multistore-mcp", version: "1.0.0" },
+        serverInfo: { name: "multi-store-mcp-for-shopify", version: "1.0.0" },
         instructions:
           `Shopify Admin API (${API_VERSION}) for every store this server manages. Every store tool takes a \`client\` argument (call list_clients). ` +
           (agent.policy.access === "write"
@@ -853,7 +853,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     let parts = url.pathname.split("/").filter(Boolean);
-    if (request.method === "GET" && parts.length === 0) return json({ ok: true, service: "shopify-multistore-mcp", apiVersion: API_VERSION });
+    if (request.method === "GET" && parts.length === 0) return json({ ok: true, service: "multi-store-mcp-for-shopify", apiVersion: API_VERSION });
 
     // the agent's password: in a header (preferred), or in the address as /k/<password>/mcp for apps
     // that cannot send a custom header

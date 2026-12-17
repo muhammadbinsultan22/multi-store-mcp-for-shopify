@@ -14,8 +14,8 @@ About 10 minutes for the first store, about 1 minute for each store after that.
 ## 1. Get the code and check it
 
 ```bash
-git clone https://github.com/muhammadbinsultan22-sys/shopify-multistore-mcp
-cd shopify-multistore-mcp
+git clone https://github.com/muhammadbinsultan22/multi-store-mcp-for-shopify
+cd multi-store-mcp-for-shopify
 npm install
 npm test
 ```
@@ -29,7 +29,7 @@ npx wrangler login
 npx wrangler deploy
 ```
 
-Wrangler prints your address, for example `https://shopify-multistore-mcp.<your-subdomain>.workers.dev`. Opening it in a browser shows `{"ok":true,...}`. Right now it refuses every call, because no store and no agent exist yet.
+Wrangler prints your address, for example `https://multi-store-mcp-for-shopify.<your-subdomain>.workers.dev`. Opening it in a browser shows `{"ok":true,...}`. Right now it refuses every call, because no store and no agent exist yet.
 
 ## 3. Add your stores
 
@@ -68,7 +68,7 @@ npx wrangler secret put AGENT_CONTENT_BOT
 
 | Setting | Value |
 |---|---|
-| URL | `https://shopify-multistore-mcp.<your-subdomain>.workers.dev/mcp` |
+| URL | `https://multi-store-mcp-for-shopify.<your-subdomain>.workers.dev/mcp` |
 | Authentication | none / no OAuth |
 | Header | `Authorization: Bearer <the agent's password>` (or `X-API-Key: <password>`) |
 
@@ -82,7 +82,7 @@ Test it by asking the agent to run `list_clients`.
 
 ## 6. Policies and write switches
 
-Policies are plain JSON variables, so you can edit them in the dashboard: **Workers & Pages → shopify-multistore-mcp → Settings → Variables and Secrets → Add → Text**.
+Policies are plain JSON variables, so you can edit them in the dashboard: **Workers & Pages → multi-store-mcp-for-shopify → Settings → Variables and Secrets → Add → Text**.
 
 | Variable | Example |
 |---|---|

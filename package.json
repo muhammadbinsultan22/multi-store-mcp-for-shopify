@@ -1,5 +1,5 @@
 {
-  "name": "shopify-multistore-mcp",
+  "name": "multi-store-mcp-for-shopify",
   "version": "1.0.0",
   "description": "One MCP server for every Shopify store you manage: Shopify Admin API tools for Claude, ChatGPT and any MCP client, with per-agent policies and write kill switches. Runs free on Cloudflare Workers.",
   "type": "module",

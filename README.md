@@ -1,6 +1,6 @@
 <div align="center">
 
-# Shopify Multi-Store MCP
+# Multi-Store MCP for Shopify
 
 ### Plug every Shopify store you run into Claude, ChatGPT and Cursor. Give each AI exactly the access you choose. Keep a kill switch for writes.
 
@@ -26,7 +26,7 @@ Shopify's own MCP is great when you are one merchant with one store. The moment 
 - There is no way to say *"this bot may only read"* or *"this one may change products but never touch orders."*
 - Handing an AI a raw Admin API token gives it **everything that token can do**, with no brakes.
 
-**Shopify Multi-Store MCP** is one small server you deploy to your own Cloudflare account in about ten minutes. It holds your stores' tokens, so your AI agents never see them, and it gives every agent its own password and its own policy.
+**Multi-Store MCP for Shopify** is one small server you deploy to your own Cloudflare account in about ten minutes. It holds your stores' tokens, so your AI agents never see them, and it gives every agent its own password and its own policy.
 
 ## What you get
 
@@ -55,7 +55,7 @@ Once it is connected, just talk to your agent:
 
 ## How it compares
 
-| | Raw Admin API token | Shopify's official MCP | **Shopify Multi-Store MCP** |
+| | Raw Admin API token | Shopify's official MCP | **Multi-Store MCP for Shopify** |
 |---|---|---|---|
 | Stores per connection | 1 | 1 | **All of them** |
 | Signs in as | the token | you (full access) | **each agent separately** |
@@ -70,8 +70,8 @@ Once it is connected, just talk to your agent:
 You need a free [Cloudflare account](https://dash.cloudflare.com/sign-up), [Node.js 20+](https://nodejs.org) and an Admin API access token (or Dev Dashboard app credentials) for each store.
 
 ```bash
-git clone https://github.com/muhammadbinsultan22-sys/shopify-multistore-mcp
-cd shopify-multistore-mcp
+git clone https://github.com/muhammadbinsultan22/multi-store-mcp-for-shopify
+cd multi-store-mcp-for-shopify
 npm install
 npm test                       # 151 tests + schema checks, no keys, no network needed
 npx wrangler login
@@ -90,7 +90,7 @@ Add an agent and its password (16+ random characters):
 npx wrangler secret put AGENT_CLAUDE         # value:  a long random password
 ```
 
-Then connect your AI: **URL** `https://shopify-multistore-mcp.<you>.workers.dev/mcp`, **header** `Authorization: Bearer <that password>`. Ask it to run `list_clients`. Done.
+Then connect your AI: **URL** `https://multi-store-mcp-for-shopify.<you>.workers.dev/mcp`, **header** `Authorization: Bearer <that password>`. Ask it to run `list_clients`. Done.
 
 **Agents are read-only until you say otherwise.** Full walkthrough, step by step: [docs/SETUP.md](docs/SETUP.md).
 
