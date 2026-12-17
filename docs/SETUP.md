@@ -14,7 +14,7 @@ About 10 minutes for the first store, about 1 minute for each store after that.
 ## 1. Get the code and check it
 
 ```bash
-git clone https://github.com/Automate-With-MBS/shopify-multistore-mcp
+git clone https://github.com/muhammadbinsultan22-sys/shopify-multistore-mcp
 cd shopify-multistore-mcp
 npm install
 npm test

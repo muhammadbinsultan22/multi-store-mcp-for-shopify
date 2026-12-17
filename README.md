@@ -70,7 +70,7 @@ Once it is connected, just talk to your agent:
 You need a free [Cloudflare account](https://dash.cloudflare.com/sign-up), [Node.js 20+](https://nodejs.org) and an Admin API access token (or Dev Dashboard app credentials) for each store.
 
 ```bash
-git clone https://github.com/Automate-With-MBS/shopify-multistore-mcp
+git clone https://github.com/muhammadbinsultan22-sys/shopify-multistore-mcp
 cd shopify-multistore-mcp
 npm install
 npm test                       # 151 tests + schema checks, no keys, no network needed
