@@ -1,0 +1,5 @@
+{
+  "access": "write",
+  "clients": ["store-a", "store-b"],
+  "instructions": "Confirm every write with the owner, naming the store, the exact mutation and the fields."
+}

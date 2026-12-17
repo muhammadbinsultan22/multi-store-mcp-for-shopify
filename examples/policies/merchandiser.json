@@ -1,0 +1,6 @@
+{
+  "access": "write",
+  "allowMutations": ["product*", "collection*", "publishablePublish", "tagsAdd", "tagsRemove"],
+  "blockQueries": ["customer*"],
+  "instructions": "Only products, collections and tags. Confirm bulk changes first."
+}

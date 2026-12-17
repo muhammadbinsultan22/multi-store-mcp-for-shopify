@@ -1,0 +1,6 @@
+{
+  "access": "write",
+  "blockMutations": ["@official"],
+  "protectLiveTheme": true,
+  "instructions": "Confirm every write with the owner first, naming the store and the exact change."
+}

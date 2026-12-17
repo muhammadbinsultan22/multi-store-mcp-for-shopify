@@ -1,0 +1,11 @@
+# Cloudflare settings for the Worker. No secrets in this file: set them with `npx wrangler secret put <NAME>`.
+# Write switches (WRITES_ENABLED, WRITES_<STORE>) and policies (POLICY_<AGENT>) are dashboard variables;
+# keep_vars stops a deploy from resetting them.
+name = "shopify-multistore-mcp"
+main = "src/worker.js"
+compatibility_date = "2025-09-01"
+workers_dev = true
+keep_vars = true
+
+[observability]
+enabled = true

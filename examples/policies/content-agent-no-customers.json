@@ -1,0 +1,6 @@
+{
+  "access": "read",
+  "tools": ["get_shop_info", "graphql_schema", "graphql_query", "run_analytics_query", "search_collections", "get_uploaded_files"],
+  "blockQueries": ["customer*", "order*", "draftOrder*"],
+  "instructions": "Read only. Find content ideas from products, collections, files and sales figures. Never quote customer details."
+}

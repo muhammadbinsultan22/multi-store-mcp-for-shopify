@@ -1,0 +1,5 @@
+node_modules/
+spec/
+.wrangler/
+.dev.vars
+*.local.md
