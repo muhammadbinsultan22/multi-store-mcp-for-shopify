@@ -6,10 +6,11 @@
   "private": true,
   "license": "MIT",
   "scripts": {
-    "build": "python build.py",
+    "build": "node -e \"console.log('Nothing to build: the Shopify schema catalog ships in src/catalog.json. Refresh it with npm run build:catalog (needs Python).')\"",
+    "build:catalog": "python build.py",
     "test": "node test.mjs && node test-stdio.mjs && node check-fixed.mjs",
-    "deploy": "wrangler deploy",
-    "start": "node stdio.mjs"
+    "start": "node stdio.mjs",
+    "deploy": "wrangler deploy"
   },
   "dependencies": {
     "graphql": "17.1.0"
