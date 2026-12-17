@@ -12,6 +12,8 @@
 [![Shopify Admin API 2026-10](https://img.shields.io/badge/Shopify%20Admin%20API-2026--10-95BF47?logo=shopify&logoColor=white)](https://shopify.dev/docs/api/admin-graphql)
 [![Tests](https://img.shields.io/badge/tests-151%20passing-brightgreen)](test.mjs)
 
+[![Multi-Store MCP for Shopify on Glama](https://glama.ai/mcp/servers/muhammadbinsultan22/multi-store-mcp-for-shopify/badges/score.svg)](https://glama.ai/mcp/servers/muhammadbinsultan22/multi-store-mcp-for-shopify)
+
 </div>
 
 ---
@@ -137,6 +139,10 @@ What each one does and accepts: [docs/TOOLS.md](docs/TOOLS.md).
 5. **Shopify itself**: the token's own scopes. Shopify's errors come back word for word.
 
 A write runs only if **all five** say yes. Details, the threat model and how to report a vulnerability: [docs/SECURITY.md](docs/SECURITY.md).
+
+## Listed on Glama
+
+Multi-Store MCP for Shopify is listed in the [Glama MCP server directory](https://glama.ai/mcp/servers/muhammadbinsultan22/multi-store-mcp-for-shopify). There you can browse the server's tools and check its quality score, and try MCP servers online with Glama's [MCP Inspector](https://glama.ai/mcp/inspector).
 
 ## FAQ
 
