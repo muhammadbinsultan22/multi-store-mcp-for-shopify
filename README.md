@@ -13,6 +13,7 @@
 [![Tests](https://img.shields.io/badge/tests-151%20passing-brightgreen)](test.mjs)
 
 [![Multi-Store MCP for Shopify on Glama](https://glama.ai/mcp/servers/muhammadbinsultan22/multi-store-mcp-for-shopify/badges/score.svg)](https://glama.ai/mcp/servers/muhammadbinsultan22/multi-store-mcp-for-shopify)
+[![M8ven Score](https://m8ven.ai/badge/mcp/muhammadbinsultan22-multi-store-mcp-for-shopify-wd9hhy?v=e0a1232fcd6546e5fbaa4fb512c30f31&variant=verified)](https://m8ven.ai/mcp/muhammadbinsultan22-multi-store-mcp-for-shopify-wd9hhy?s=readme)
 
 </div>
 
